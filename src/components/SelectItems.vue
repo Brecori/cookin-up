@@ -1,11 +1,15 @@
 <script lang="ts">
 import { getCategories } from "@/http/index";
+import type { ICategory } from "@/interfaces/ICategory";
 
 export default {
   data() {
     return {
-      categorias: getCategories(),
+      categorias: [] as ICategory[],
     };
+  },
+  async created() {
+    this.categorias = await getCategories();
   },
 };
 </script>
