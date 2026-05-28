@@ -1,6 +1,8 @@
 <script lang="ts">
 import { getCategories } from "@/http/index";
 import type { ICategory } from "@/interfaces/ICategory";
+import CardCategory from "./CardCategory.vue";
+import MainButton from "./MainButton.vue";
 
 export default {
   data() {
@@ -11,6 +13,11 @@ export default {
   async created() {
     this.categorias = await getCategories();
   },
+  components: {
+    CardCategory,
+    MainButton,
+  },
+  emits: ["selectIngredient", "deselectIngredient"],
 };
 </script>
 
@@ -25,13 +32,19 @@ export default {
 
     <ul class="categorias">
       <li v-for="categoria in categorias" :key="categoria.nome">
-        {{ categoria.nome }}
+        <CardCategory
+          :categoria="categoria"
+          @selectIngredient="$emit('selectIngredient', $event)"
+          @deselectIngredient="$emit('deselectIngredient', $event)"
+        />
       </li>
     </ul>
 
     <p class="paragrafo dica">
       *Atenção: consideramos que você tem em casa sal, pimenta e água.
     </p>
+
+    <MainButton texto="Buscar receitas!" />
   </section>
 </template>
 
