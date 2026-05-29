@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { KeepAlive, ref } from "vue";
 import Ingredients from "./Ingredients.vue";
 import SelectItems from "./SelectItems.vue";
+import ShowRecipes from "./ShowRecipes.vue";
+
+type Pages = "ingredients" | "recipes";
 
 const ingredientes = ref<string[]>([]);
+const content = ref<Pages>("ingredients");
 
 function addIngredient(ingrediente: string) {
   if (!ingredientes.value.includes(ingrediente)) {
@@ -14,16 +18,30 @@ function addIngredient(ingrediente: string) {
 function removeIngredient(ingrediente: string) {
   ingredientes.value = ingredientes.value.filter((i) => i !== ingrediente);
 }
+
+function changePage(page: Pages) {
+  content.value = page;
+}
 </script>
 
 <template>
   <main class="conteudo-principal">
     <Ingredients :ingredientes="ingredientes" />
 
-    <SelectItems
-      @selectIngredient="addIngredient($event)"
-      @deselectIngredient="removeIngredient($event)"
-    />
+    <KeepAlive include="SelectItems">
+      <SelectItems
+        v-if="content === 'ingredients'"
+        @selectIngredient="addIngredient($event)"
+        @deselectIngredient="removeIngredient($event)"
+        @searchRecipes="changePage('recipes')"
+      />
+
+      <ShowRecipes
+        v-else-if="content === 'recipes'"
+        @editarReceitas="changePage('ingredients')"
+        :ingredientes="ingredientes"
+      />
+    </KeepAlive>
   </main>
 </template>
 

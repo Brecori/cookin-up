@@ -5,6 +5,7 @@ import CardCategory from "./CardCategory.vue";
 import MainButton from "./MainButton.vue";
 
 export default {
+  name: "SelectItems",
   data() {
     return {
       categorias: [] as ICategory[],
@@ -17,7 +18,7 @@ export default {
     CardCategory,
     MainButton,
   },
-  emits: ["selectIngredient", "deselectIngredient"],
+  emits: ["selectIngredient", "deselectIngredient", "searchRecipes"],
 };
 </script>
 
@@ -44,7 +45,7 @@ export default {
       *Atenção: consideramos que você tem em casa sal, pimenta e água.
     </p>
 
-    <MainButton texto="Buscar receitas!" />
+    <MainButton texto="Buscar receitas!" @click="$emit('searchRecipes')" />
   </section>
 </template>
 
